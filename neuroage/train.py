@@ -37,7 +37,7 @@ def load_data(path):
     return frame
 
 
-def run(data, out, seed=42, epochs=250, source=None):
+def run(data, out, seed=42, epochs=250, source=None, database=None):
     if not source:
         raise ValueError('Explicit dataset provenance is required')
     torch.set_num_threads(1)
@@ -132,6 +132,9 @@ def run(data, out, seed=42, epochs=250, source=None):
               'selection': 'Validation MAE; independent test used once for final comparison; no test-based deployment selection',
               'results': results}
     (out / 'metrics.json').write_text(json.dumps(report, indent=2, default=str))
+    if database:
+        from .database import Catalog
+        Catalog(database).import_run(out)
     print(json.dumps(results, indent=2, default=str))
     return report
 
@@ -143,5 +146,6 @@ if __name__ == '__main__':
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--epochs', type=int, default=250)
     p.add_argument('--source', required=True, help='Explicit dataset provenance and usage permission')
+    p.add_argument('--db', help='Optional SQLite catalog path; store completed experiment metadata')
     a = p.parse_args()
-    run(a.data, a.out, a.seed, a.epochs, a.source)
+    run(a.data, a.out, a.seed, a.epochs, a.source, a.db)

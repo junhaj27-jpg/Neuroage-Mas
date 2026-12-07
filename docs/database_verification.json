@@ -1,0 +1,184 @@
+{
+  "date_kst": "2026-12-07",
+  "scope": "SQLite experiment catalog for existing public synthetic MLP demo; no clinical subject database",
+  "sample_database": "data/demo/neuroage.sqlite3",
+  "sample_sha256": "5f314048ad5e575f0859e7534ddc19a18a1ad326ea0fa7ac0f36992902dbc739",
+  "sample_inspection": {
+    "schema_version": 1,
+    "integrity": "ok",
+    "foreign_key_errors": [],
+    "counts": {
+      "datasets": 1,
+      "experiment_runs": 1,
+      "dataset_splits": 3,
+      "model_results": 4,
+      "model_artifacts": 1,
+      "result_artifacts": 1,
+      "inference_events": 2
+    },
+    "comparison": [
+      {
+        "run_id": "b7b60ba2d54fa39888dd06849ac95cd9bc6f3892259bc00e76218b6b4d9f0823",
+        "seed": 42,
+        "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+        "model_name": "Ridge",
+        "validation_mae": 1.2853265034370709,
+        "test_mae": 1.0903978116723279,
+        "test_rmse": 1.3592004932762576,
+        "training_seconds": 0.023814500076696277,
+        "test_participants": 48,
+        "test_records": 96
+      },
+      {
+        "run_id": "b7b60ba2d54fa39888dd06849ac95cd9bc6f3892259bc00e76218b6b4d9f0823",
+        "seed": 42,
+        "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+        "model_name": "PyTorch MLP",
+        "validation_mae": 1.3537366597133742,
+        "test_mae": 1.2674198494734918,
+        "test_rmse": 1.5752856972751872,
+        "training_seconds": 1.321092899888754,
+        "test_participants": 48,
+        "test_records": 96
+      },
+      {
+        "run_id": "b7b60ba2d54fa39888dd06849ac95cd9bc6f3892259bc00e76218b6b4d9f0823",
+        "seed": 42,
+        "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+        "model_name": "XGBoost",
+        "validation_mae": 2.6011644008809216,
+        "test_mae": 2.1542331227166946,
+        "test_rmse": 2.6378186420326792,
+        "training_seconds": 1.5812091000843793,
+        "test_participants": 48,
+        "test_records": 96
+      },
+      {
+        "run_id": "b7b60ba2d54fa39888dd06849ac95cd9bc6f3892259bc00e76218b6b4d9f0823",
+        "seed": 42,
+        "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+        "model_name": "Dummy",
+        "validation_mae": 13.69549275297794,
+        "test_mae": 11.142857669411905,
+        "test_rmse": 13.247741003913063,
+        "training_seconds": 0.001303300028666854,
+        "test_participants": 48,
+        "test_records": 96
+      }
+    ]
+  },
+  "idempotent_import_verified": true,
+  "training_with_db": {
+    "executed": true,
+    "seed": 42,
+    "epochs": 250,
+    "data": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+    "inspection": {
+      "schema_version": 1,
+      "integrity": "ok",
+      "foreign_key_errors": [],
+      "counts": {
+        "datasets": 1,
+        "experiment_runs": 1,
+        "dataset_splits": 3,
+        "model_results": 4,
+        "model_artifacts": 1,
+        "result_artifacts": 1,
+        "inference_events": 0
+      },
+      "comparison": [
+        {
+          "run_id": "0b6ac915d227d068e9ae94c048d1be9cf87e3c1f4bb9f88112c6b2d80fc31658",
+          "seed": 42,
+          "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+          "model_name": "Ridge",
+          "validation_mae": 1.2853265034370709,
+          "test_mae": 1.0903978116723279,
+          "test_rmse": 1.3592004932762576,
+          "training_seconds": 0.019094299990683794,
+          "test_participants": 48,
+          "test_records": 96
+        },
+        {
+          "run_id": "0b6ac915d227d068e9ae94c048d1be9cf87e3c1f4bb9f88112c6b2d80fc31658",
+          "seed": 42,
+          "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+          "model_name": "PyTorch MLP",
+          "validation_mae": 1.3537366597133742,
+          "test_mae": 1.2674198494734918,
+          "test_rmse": 1.5752856972751872,
+          "training_seconds": 0.7330525000579655,
+          "test_participants": 48,
+          "test_records": 96
+        },
+        {
+          "run_id": "0b6ac915d227d068e9ae94c048d1be9cf87e3c1f4bb9f88112c6b2d80fc31658",
+          "seed": 42,
+          "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+          "model_name": "XGBoost",
+          "validation_mae": 2.6011644008809216,
+          "test_mae": 2.1542331227166946,
+          "test_rmse": 2.6378186420326792,
+          "training_seconds": 0.8567786000203341,
+          "test_participants": 48,
+          "test_records": 96
+        },
+        {
+          "run_id": "0b6ac915d227d068e9ae94c048d1be9cf87e3c1f4bb9f88112c6b2d80fc31658",
+          "seed": 42,
+          "source": "Repository CC0 synthetic fixture; generated seed 42; no human participants",
+          "model_name": "Dummy",
+          "validation_mae": 13.69549275297794,
+          "test_mae": 11.142857669411905,
+          "test_rmse": 13.247741003913063,
+          "training_seconds": 0.0011882001999765635,
+          "test_participants": 48,
+          "test_records": 96
+        }
+      ]
+    },
+    "same_model_test_metrics_as_existing_report": true
+  },
+  "commands": [
+    "python -m neuroage.database --db data/demo/neuroage.sqlite3 import-run --run artifacts/demo",
+    "python -m neuroage.database --db data/demo/neuroage.sqlite3 inspect",
+    "NEUROAGE_DB=<absolute path to data/demo/neuroage.sqlite3> python scripts/check_http.py",
+    "python -m neuroage.train --data data/synthetic.csv --out ../../work/db-training --seed 42 --epochs 250 --source \"Repository CC0 synthetic fixture; generated seed 42; no human participants\" --db ../../work/db-training.sqlite3",
+    "python -m pytest -q -p no:cacheprovider --tb=short"
+  ],
+  "tests": {
+    "passed": 20,
+    "errors": 0,
+    "warnings": 1,
+    "seconds": 8.36,
+    "existing_pipeline_tests": 14,
+    "new_database_tests": 6,
+    "initial_attempt": "20 assertions/tests passed but teardown failed due to a test-owned unclosed SQLite connection; fixed using contextlib.closing, then reran full suite"
+  },
+  "http_and_db": {
+    "health": 200,
+    "predict": 200,
+    "missing_roi": 422,
+    "persisted_events": [
+      200,
+      422
+    ],
+    "request_payloads_or_predictions_stored": false
+  },
+  "checks": {
+    "sqlite_integrity": "ok",
+    "foreign_key_errors": 0,
+    "transaction_rollback": "pass",
+    "duplicate_import": "pass",
+    "python_ast": "pass",
+    "workflow_yaml_structure": "pass",
+    "markdown_relative_file_links": "Markdown relative file links: 100 checked, 0 broken",
+    "git_diff_check": "pass"
+  },
+  "limitations": {
+    "docker_execution": "Not available in this environment; not repeated for this DB-only extension",
+    "github_actions_executed_for_this_change": false,
+    "telemetry_delivery": "best effort; failures log and do not change prediction response",
+    "git_actions": "No commit, push or external deployment in this extension"
+  }
+}

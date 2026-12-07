@@ -21,10 +21,11 @@
 | 모델과 추론 계약 | [아티팩트/전처리](neuroage/core.py), [FastAPI](neuroage/api.py), [메타데이터](artifacts/demo/mlp/metadata.json) |
 | 테스트·실행 결과 | [테스트 코드](tests/test_pipeline.py), [실측 지표](artifacts/demo/metrics.json), [HTTP 응답](docs/http_verification.json), [재검증 기록](docs/revalidation.json) |
 | 자동화 구성 | [GitHub Actions](.github/workflows/verify.yml), [Dockerfile](Dockerfile) — 실행 성공 이력과 구분 |
+| ERD·실험 DB·조회 | [ERD와 DB 실행 안내](docs/database.md), [DDL](neuroage/schema.sql), [샘플 SQLite](data/demo/neuroage.sqlite3) |
 
 ## 확인된 결과
 
-2026-12-07 Windows CPU / seed 42, **합성 독립 테스트 48 ID·96행**. 재검증에서 테스트 14개 통과, 실제 HTTP health/predict 200 및 ROI 누락 422를 확인했습니다.
+2026-12-07 Windows CPU / seed 42, **합성 독립 테스트 48 ID·96행**. DB 추가 후 통합 테스트 20개 통과(기존 14개 + DB 6개), 실제 HTTP health/predict 200 및 ROI 누락 422와 DB 처리 이력 저장을 확인했습니다. [최신 DB 검증 기록](docs/database_verification.json)을 참고하세요.
 
 | 모델 | 테스트 MAE (년) | 테스트 RMSE (년) |
 |---|---:|---:|

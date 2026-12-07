@@ -1,5 +1,7 @@
 # NeuroAge-MAS 학습·추론 검증
 
+DB 확장 이후의 최신 결과: [ERD·SQLite DB](database.md), [통합 테스트 20개 및 DB 검증 기록](database_verification.json). 아래 14개 테스트 기록은 DB 추가 전 검증 이력입니다.
+
 헬스케어 AI/ML Engineer 포트폴리오용 **합성 데이터 엔지니어링 데모**입니다. 임상 예측 성능을 입증한 제품이 아닙니다.
 
 ## 기존 저장소 확인

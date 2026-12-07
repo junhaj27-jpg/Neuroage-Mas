@@ -8,3 +8,8 @@ age is the regression target; participant_id and visit are metadata, never featu
 There is no anatomical atlas mapping or claim of clinically validated ROI measurements.
 Missing values are artificial (2.5% probability per cell). Null is allowed in API
 features, but all 70 feature keys must be present. Age is optional for BAG only.
+
+[Sample SQLite catalog](demo/neuroage.sqlite3) stores only aggregate synthetic
+experiment results, preprocessing metadata and two local request status events.
+It does not store subject rows, request features, ages or prediction values.
+See the [ERD and database guide](../docs/database.md).

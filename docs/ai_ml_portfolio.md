@@ -72,4 +72,6 @@ Docker 실제 오류는 `The term 'docker' is not recognized as a name of a cmdl
 
 ## 제출용 자기소개서 문단
 
+추가 구현: [ERD·SQLite 실험 카탈로그](database.md)에서 데이터 출처·실험·분할 집계·모델 지표·아티팩트·추론 처리 이력을 연결합니다. [DB 코드](../neuroage/database.py), [DDL](../neuroage/schema.sql), [샘플 DB](../data/demo/neuroage.sqlite3), [추가 테스트](../tests/test_database.py), [DB 검증 결과](database_verification.json)에서 확인할 수 있습니다. 앞의 14개 테스트는 DB 추가 전 기록이며, 최신 통합 테스트 결과는 DB 검증 기록을 따릅니다.
+
 저는 입력 데이터의 근거를 검증하고 모델 결과를 다시 확인할 수 있는 흐름을 만드는 데 집중해 왔습니다. ALPLED 팀 프로젝트에서는 통합시험 시나리오 생성 에이전트를 담당해 요구사항 ID와 생성 결과를 대조하고, JSON 정규화와 실패 시 기본 생성 경로, 경고·오류 반환을 연결했습니다. NeuroAge-MAS에서는 임상 지표와 66개 ROI 형식을 모사한 합성 데이터로 대상자 단위 분할, 학습 전용 전처리, PyTorch MLP 학습과 FastAPI 추론을 검증했습니다. 독립 합성 테스트 96행에서 MLP의 MAE는 1.267년으로 Ridge의 1.090년보다 높았으며, 이 차이와 합성 실험의 한계를 함께 기록했습니다. 분할 누수·아티팩트 로딩·입력 검증·BAG 계산을 포함한 14개 테스트와 실제 로컬 HTTP 응답을 확인했습니다. Brain MRI의 영상·마스크·voxel 부피와 MedWatch PMS의 규칙 버전·승인 근거를 추적하는 프로젝트에서도 결과를 받은 사람이 처리 과정과 판단 자료를 검토할 수 있도록 구성했습니다. Docker 실행 구성은 제공했지만 현재 환경에서 컨테이너 실행은 확인하지 못했으며, 합성 실험을 실제 임상 성능이나 운영 실적으로 표현하지 않았습니다.
