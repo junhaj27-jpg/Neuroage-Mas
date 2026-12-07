@@ -1,49 +1,75 @@
-# 헬스케어 AI/ML Engineer 지원용 구현·검증 근거
+# 정준하 | 헬스케어 AI/ML Engineer
 
-2026-12-07, 기준 저장소 main `1530c4c`. 원본은 README 제목만 존재했습니다. 기존 임상 연구 코드의 성과로 기술하지 않고 이번에 추가한 표형 ML 엔지니어링 데모로 제시합니다. 실제 채용 공고 원문이 제공되지 않아 아래 요건은 사용자가 요청한 기술 요건을 기준으로 구성했습니다.
+입력 데이터와 판단 근거를 확인하고, 모델 비교·추론·결과 재현을 연결합니다. 채용 담당자는 아래 프로젝트 요약을, 기술 검토자는 코드·테스트·실행 결과 링크를 따라갈 수 있습니다.
 
-## 요건별 구현 및 검증
+## 근거의 범위
 
-| 지원 요건 | 구현/근거 파일 | 실제 실행한 검증 명령 | 확인 결과 |
+원문은 사용자가 제공한 [GitHub 프로필 README](https://github.com/junhaj27-jpg/junhaj27-jpg/blob/main/README.md)입니다. 별도 이력서/지원서 파일은 전달받지 않았습니다. **개인 역할은 본인 프로필의 서술**, 구현 범위는 공개 소스 및 별도 로컬 연구 사본의 읽기 전용 대조, 실행 성과는 이번 실행 자료로 구분합니다. 코드의 존재만으로 전체 서비스의 개인 단독 구현이나 운영을 주장하지 않습니다. 실제 공고 원문은 없어 사용자 요청의 기술 요건으로 매핑했습니다.
+
+현재 작업 저장소는 [junhaj27-jpg/Neuroage-Mas](https://github.com/junhaj27-jpg/Neuroage-Mas), branch `main`, 시작 commit `170053d`입니다. 시작 시 `git status --short`는 빈 출력이었고, 적용할 AGENTS.md 및 기존 Actions는 없었습니다. 다른 저장소는 수정하거나 현재 저장소에 복제하지 않았습니다. [출처·접근 상태·파일 해시](source_evidence.json)에 확인 범위를 남겼습니다.
+
+## 프로젝트 요약
+
+| 순서 / 프로젝트 | 해결한 문제 | 개인 역할과 맥락 | 검토할 수 있는 결과 / 저장소 |
 |---|---|---|---|
-| Python·PyTorch 모델 학습 | `neuroage/train.py`, `neuroage/core.py` | `python -m neuroage.train --data data/synthetic.csv --out artifacts/demo --seed 42 --epochs 250 --source "Repository CC0 synthetic fixture; generated seed 42; no human participants"` | MLP width 32, checkpoint epoch 99, CPU 학습 및 가중치 저장 완료 |
-| 모델 비교·정량 평가 | `artifacts/demo/metrics.json` | 동일 train 명령 | Dummy/Ridge/XGBoost/MLP를 같은 70열 및 독립 test에서 비교; 아래 실측표 참조 |
-| 데이터 누수 방지 | `neuroage/train.py`, `artifacts/demo/split.json`, `tests/test_pipeline.py` | `python -m pytest -q -p no:cacheprovider --tb=short` | ID 단위 분리, 세트 간 중복 0, train 중앙값/스케일 및 holdout 변경 시 train 통계 불변 검증 |
-| 학습·서빙 일관성 | `neuroage/core.py`, `artifacts/demo/mlp/metadata.json`, `weights.pt` | train 명령 및 pytest | JSON으로 열 순서/통계/버전 보관, 학습 전처리 대 저장된 전처리 allclose 통과, 저장된 모델 대 학습 모델 검증 예측 일치 |
-| FastAPI 추론·입력 검증 | `neuroage/api.py`, `tests/test_pipeline.py` | pytest 및 `python scripts/check_http.py` | 시작 시 1회 로드, 필수 66 ROI 포함 70개 필드, 타입/비유한 값/추가 필드 거절, 정상 요청 200/누락 ROI 422 |
-| BAG·의료 도메인 지표 | `neuroage/api.py`, `docs/http_verification.json` | pytest 및 HTTP 명령 | 실제 나이는 입력 특성에서 제외; 나이 변경 시 예측 불변 및 BAG 차이 검증 |
-| Linux CPU Docker 구성 | `Dockerfile`, `.dockerignore` | `docker build -t neuroage-mas:demo .` | Docker CLI 없음으로 실패. Linux 이미지/컨테이너 실행은 미검증; 로컬 Windows API 성공과 구분 |
-| 테스트·재현성·문서화 | `tests/test_pipeline.py`, `requirements-lock.txt`, `docs/verification.json` | pytest | 14 passed, 1 deprecation warning, 29.19초. 기존 테스트는 원본에 없어 회귀 평가는 해당 없음 |
+| 1. NeuroAge-MAS | 표형 ROI·임상·유전체 자료의 출처/단위/대상자·방문 차이와 모델 비교 재현 | 프로필: 연구 플랫폼 개발. 이번 공개 저장소: 합성 70특성 MLP·전처리·FastAPI 학습/추론 검증 | [상세 근거와 선택 실험 범위](projects/neuroage_research.md), [실측 비교·명령](neuroage_validation.md), [현재 공개 저장소](https://github.com/junhaj27-jpg/Neuroage-Mas) |
+| 2. Brain MRI | 원본 DICOM/NIfTI·마스크·부피·3D 표면의 검토 | 프로필: 영상 처리·시각화 프로토타입 개발. 이번에는 공개 코드 확인만 | [로더·세 평면·mask QC·voxel 부피·CSV/PDF·외부 도구 조건](projects/brain_mri.md), [저장소](https://github.com/junhaj27-jpg/mri) |
+| 3. ALPLED | 요구사항과 시험 문서의 연결 누락, 불완전한 생성 응답 | 팀 서비스 중 개인 담당 **TestScenarioGenerationAgent**. 팀 전체 LLM/인프라와 구분 | [요구사항 ID 대조·생성·정규화·fallback·경고/오류](projects/alpled.md), [리모트로 확인한 저장소](https://github.com/junhaj27-jpg/jun) |
+| 4. MedWatch PMS | 사건부터 위험평가·CAPA·보고·리콜·승인까지 판단 근거 추적 | 프로필: 의료기기 RA·QA 업무 지원 포트폴리오 개발. 이번에는 공개 코드/테스트 확인만 | [규칙 버전·적용 snapshot·승인 이력·감사 로그](projects/medwatch_pms.md), [저장소](https://github.com/junhaj27-jpg/medical-divice-pms) |
 
-## 모델별 실측 결과
+별도 연구용 NeuroAge-MAS 리모트는 비인증 API에서 404였습니다. 비공개·삭제·주소 변경은 확정하지 않습니다. ALPLED 주소는 로컬 리모트와 공개 코드로 확인한 `junhaj27-jpg/jun`을 사용했습니다. 접근이 확인되지 않은 주소를 새로 만들지 않았습니다.
 
-### 실제 실행: CC0 합성 예시, seed 42
+## 요건 → 역할 → 구현 → 검증 연결
 
-Train 144 ID / 288행, validation 48 ID / 96행, test 48 ID / 96행입니다. ID는 모두 인공 참가자 식별자입니다. Windows 11, Intel64 Family 6 Model 140, Python 3.12.14, PyTorch 2.10.0+cpu, NumPy 2.4.2, sklearn 1.8.0, XGBoost 3.2.0에서 측정했습니다. Torch/XGBoost는 각각 1 thread, BLAS는 라이브러리 기본 설정입니다. 전체 환경은 metrics.json에 기록했습니다.
+| 요청 기술 요건 | 프로젝트 / 개인 역할 | 근거 파일 | 실제 명령 또는 후속 재현 명령 | 이번 실제 결과 |
+|---|---|---|---|---|
+| PyTorch 학습·모델 비교 | NeuroAge 공개 데모 학습 경로 | [train.py](../neuroage/train.py), [core.py](../neuroage/core.py), [metrics.json](../artifacts/demo/metrics.json) | 아래 명령 A | 네 모델 실제 재학습, MLP width 32 / epoch 99; 아래 실측표 |
+| 참가자 분할·학습 전용 전처리 | NeuroAge 데이터 검증 | [split.json](../artifacts/demo/split.json), [테스트](../tests/test_pipeline.py) | `python -m pytest -q -p no:cacheprovider --tb=short` | 세트 간 ID 중복 0, train 통계 및 저장 전처리 일치 포함 14 passed |
+| 모델 로딩·FastAPI·BAG | NeuroAge 추론 계약 | [api.py](../neuroage/api.py), [metadata.json](../artifacts/demo/mlp/metadata.json), [HTTP 응답](http_verification.json) | `python scripts/check_http.py` | 시작 시 1회 로딩·버전·필드 순서·타입·ROI 누락·비유한 값·실제 나이 제외/BAG 검증; HTTP 200/200/422 |
+| 종단·유전체·연구 확장 | 별도 NeuroAge 연구 플랫폼: 프로필 개발 범위 | [로컬 코드 대조 목록·조건](projects/neuroage_research.md) | 접근 권한 있는 원 저장소의 계약/환경/설정 필요 | 구현 확인만. 이번 FedAvg·PLINK·SHAP·Optuna·ComBat 실행 안 함 |
+| 의료영상·공간정보 | Brain MRI 프로토타입 | [영상/부피 코드 링크](projects/brain_mri.md) | 원 저장소에서 준비 후 `python tools/check_mri_slice_api.py` | 명령과 코드 확인, 이번 미실행 |
+| 구조화 생성·에이전트 | ALPLED 개인 TestScenarioGenerationAgent | [agent·processors·schema](projects/alpled.md) | 통합 WorkflowState·LLM 설정 필요 | source_requirement_ids/fallback/error 분기 확인; LLM·통합시험 미실행 |
+| 업무·감사·승인 | MedWatch PMS RA·QA 포트폴리오 | [services·approval·기존 테스트](projects/medwatch_pms.md) | 원 저장소에서 `python manage.py test pms.test_workflow pms.test_impact pms.test_integrity --noinput` | 코드/명령 확인; 이번 미실행. 기존 테스트 수를 이번 성과로 합산하지 않음 |
+| Linux CPU Docker·자동화 | NeuroAge 실행 구성 | [Dockerfile](../Dockerfile), [Actions](../.github/workflows/verify.yml) | `docker build -t neuroage-mas:demo .` | Docker CLI 없음으로 실패. Actions 구성 추가, 실제 원격 실행 미확인 |
+
+명령 A — 이번에 기존 진입점을 그대로 재사용했습니다.
+
+```bash
+python -m neuroage.train --data data/synthetic.csv --out artifacts/demo --seed 42 --epochs 250 --source "Repository CC0 synthetic fixture; generated seed 42; no human participants"
+```
+
+## NeuroAge-MAS 실제 결과
+
+출처: [자체 생성 CC0 합성 fixture](../data/README.md), seed 42. 240 인공 ID / 480행, train 144 ID / 288행, validation 48 ID / 96행, test 48 ID / 96행입니다. 실제 환자·원본 MRI·유전체 포함 모델이 아닙니다. 결측 처리·스케일링·목표값 표준화는 train에서만 적합하고 모델/체크포인트는 validation MAE로 선택했습니다. 독립 test는 선택 완료 후 평가하며 이번은 같은 고정 test의 재현성 점검입니다.
+
+Windows 11 / Intel64 Family 6 Model 140 / Python 3.12.14 / Torch 2.10.0+cpu / sklearn 1.8.0 / XGBoost 3.2.0. Torch·XGBoost는 각 1 thread, BLAS는 라이브러리 기본값입니다. 시간은 후보 탐색·검증 포함 wall time이며 공통 전처리는 별도입니다.
 
 | 모델 | 검증 MAE (년) | 테스트 MAE (년) | 테스트 RMSE (년) | 테스트 ID / 행 | 후보 탐색+검증 시간 (초) |
 |---|---:|---:|---:|---:|---:|
-| Dummy | 13.6955 | 11.1429 | 13.2477 | 48 / 96 | 0.0026 |
-| Ridge | 1.2853 | 1.0904 | 1.3592 | 48 / 96 | 0.0320 |
-| XGBoost | 2.6012 | 2.1542 | 2.6378 | 48 / 96 | 4.3982 |
-| PyTorch MLP | 1.3537 | 1.2674 | 1.5753 | 48 / 96 | 2.2625 |
+| Dummy | 13.6955 | 11.1429 | 13.2477 | 48 / 96 | 0.0013 |
+| Ridge | 1.2853 | 1.0904 | 1.3592 | 48 / 96 | 0.0238 |
+| XGBoost | 2.6012 | 2.1542 | 2.6378 | 48 / 96 | 1.5812 |
+| PyTorch MLP | 1.3537 | 1.2674 | 1.5753 | 48 / 96 | 1.3211 |
 
-MLP(width 32, epoch 99)는 Ridge(alpha 100)보다 테스트 MAE가 약 0.177년 높았습니다. 합성 생성식이 선형적인 나이–ROI 관계를 부여하므로 선형 Ridge가 잘 맞는 결과와 부합합니다. 검증 MAE도 Ridge 1.2853 대 MLP 1.3537로 Ridge가 낮았습니다. MLP 우수성을 주장하지 않습니다. 개선 실험은 검증 세트 안에서 더 작은 네트워크/정규화 강도 탐색과 여러 참가자 분할 seed의 안정성 평가부터 수행할 수 있습니다. 이는 제안이며 실행한 개선 결과가 아닙니다. 테스트를 반복 튜닝에 사용하지 않고, 최종 주장은 새로운 외부 평가 자료로 확인해야 합니다.
+MLP는 Ridge보다 테스트 MAE가 약 0.177년 높았고 validation에서도 Ridge가 낮았습니다. 생성식의 선형 나이–ROI 관계와 부합하는 결과이며 임상 유효성을 뜻하지 않습니다. 개선 방향은 더 작은 MLP·정규화의 validation 탐색과 여러 참가자 분할 seed의 안정성 확인입니다. 이는 이번에 실행한 개선 실험이 아닙니다. test를 이용해 튜닝하지 않았습니다.
 
-MLP 추론 예시: 예측 뇌 나이 74.254669년, 실제 나이 73.697802년, BAG +0.556867년. 검증 데이터와 독립된 임상 검증을 뜻하지 않는 단일 합성 레코드의 API 응답입니다.
+예시 로컬 HTTP 응답: 예측 뇌 나이 74.254669년, 실제 나이 73.697802년, BAG +0.556867년, 버전 `tabular-mlp-1.0.0`. [완전한 요청 JSON](../data/request.json), [응답](http_verification.json), [테스트 출력](revalidation_tests.txt), [이번 실행 기록](revalidation.json)을 확인할 수 있습니다. 초기 검증 기록은 [verification.json](verification.json)이며 이번 결과와 구분합니다.
 
-## 실제 실행과 실패 범위
+## 실행 한계와 기술 목록의 맥락
 
-명령 전체와 상태는 `docs/verification.json`에 기록했습니다. 표준 venv/pip는 sandbox의 임시 디렉터리 및 캐시 접근 PermissionError로 실패했습니다. 전역 환경을 변경하지 않고 작업 폴더에 wheel을 내려받아 SHA256 확인 후 압축 해제했고, 버전은 requirements-lock.txt로 남겼습니다. 실행 시 번들 Python 3.12.14와 작업 폴더의 PYTHONPATH를 사용했고, pytest의 외부 플러그인 자동 로드를 껐습니다.
+| 맥락 | 기술과 확인 범위 |
+|---|---|
+| 이번 실제 실행 | Python·Pandas·NumPy·scikit-learn·XGBoost·PyTorch CPU·FastAPI·Pydantic·uvicorn·pytest·실제 로컬 HTTP |
+| ALPLED 팀 전체 | LangGraph·Qwen·vLLM·Qdrant·Django/FastAPI·MySQL/SQLAlchemy 등. 개인 핵심 담당은 시험 시나리오 에이전트 |
+| Brain MRI 구현 확인 | pydicom·NiBabel·scikit-image·trimesh·Three.js/Plotly·Streamlit·별도 HTTP 서버. 외부 뇌 추출/분할은 추가 조건 필요 |
+| MedWatch 구현 확인 | Django·DRF·SQLite/PostgreSQL·규칙/상태 전이·보고서. 개인 역할은 프로필 서술, 이번 DB/서비스 미실행 |
+| 별도 연구 선택 경로 | FedAvg 로컬 CPU, PLINK, Optuna, SHAP, ComBat 등은 의존성과 계약이 있는 코드 경로이며 이번 실행 성과 아님 |
+| 미확인 지원 실적 | STT/TTS 학습·튜닝, OCR, LLM 미세조정, AWS 운영, Linux Docker 배포는 이번 근거로 기재하지 않음 |
 
-첫 테스트는 학습이 끝나기 전에 실행해 아티팩트 없음 오류와 임시 폴더 권한 오류가 났습니다. 완료된 학습 산출물을 사용하고 테스트용 임시 폴더 생성 방식을 수정한 후 최종 14개가 모두 통과했습니다. Starlette TestClient의 httpx transport 사용에 대한 deprecation warning 1개가 남아 있습니다. 실제 루프백 HTTP 검증은 별도 uvicorn 프로세스를 시작·종료해 수행했습니다.
+Docker 실제 오류는 `The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.`입니다. 로컬 FastAPI 성공과 Linux 컨테이너 성공을 구분합니다. [workflow](../.github/workflows/verify.yml)는 향후 검증용 구성이며 아직 CI 통과·배포 실적이 아닙니다. 단일 seed 합성 실험에는 외부 코호트·스캐너 편향·보정·불확실성·임상 유용성 검증이 없습니다.
 
-Docker 실제 오류: `The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.` 이미지 빌드·컨테이너 기동·컨테이너 HTTP 성공 이력은 없습니다. 커밋·푸시·외부 배포는 수행하지 않았습니다.
+지원서 원본, 연락처, 회사 내부 문서, 환자 데이터, 인증정보는 이 문서 작업의 Git 변경에 넣지 않았습니다. 프로필 원문과 외부 코드는 검토에만 사용하고 저장소에 통째로 복제하지 않았습니다. 이번 작업은 커밋·푸시·외부 배포 없이 검토 가능한 변경으로 남깁니다.
 
-## 데이터 범위와 미확인 경력
+## 제출용 자기소개서 문단
 
-데이터는 자체 생성 CC0 합성 예시 480행입니다. 공개 임상 코호트, MRI 영상이나 실제 환자 측정치가 아닙니다. 66 ROI는 MRI 유래 표형 입력의 형식을 모사한 임의 단위의 숫자이며 영상 추출 기능은 없습니다. 임상 일반화, 외부 검증, 실제 병원 운영, AWS 운영, STT/TTS 학습, OCR, LLM 미세조정은 확인된 성과로 기재하지 않습니다. 합성 생성식에 포함된 강한 선형 신호와 단일 seed 실험이라는 한계가 있습니다.
-
-## 자기소개서용 문단
-
-헬스케어 AI/ML 엔지니어링 역량을 보여주기 위해 NeuroAge-MAS 저장소에 임상 지표와 66개 ROI 형식을 모사한 합성 표형 데이터 기반의 학습·추론 파이프라인을 구현했습니다. 동일 ID의 반복 방문이 서로 다른 세트에 섞이지 않도록 참가자 단위로 데이터를 분리하고, 학습 세트에서만 적합한 전처리를 PyTorch MLP와 FastAPI 추론에서 재사용했습니다. 독립 합성 테스트 96행에서 MLP의 MAE는 1.267년으로 Ridge의 1.090년보다 높았으며, 모델의 우수성을 과장하지 않고 비교 결과와 한계를 기록했습니다. 분할 누수, 아티팩트 로딩, 입력 검증 및 BAG 계산을 포함한 14개 테스트와 실제 로컬 HTTP 요청을 검증했고, Linux CPU Docker 실행 구성을 추가했습니다. 다만 현재 환경에 Docker가 없어 컨테이너 실행은 검증하지 못했으며, 합성 데이터 실험을 실제 임상 성능이나 운영 경험으로 표현하지 않았습니다.
+저는 입력 데이터의 근거를 검증하고 모델 결과를 다시 확인할 수 있는 흐름을 만드는 데 집중해 왔습니다. ALPLED 팀 프로젝트에서는 통합시험 시나리오 생성 에이전트를 담당해 요구사항 ID와 생성 결과를 대조하고, JSON 정규화와 실패 시 기본 생성 경로, 경고·오류 반환을 연결했습니다. NeuroAge-MAS에서는 임상 지표와 66개 ROI 형식을 모사한 합성 데이터로 대상자 단위 분할, 학습 전용 전처리, PyTorch MLP 학습과 FastAPI 추론을 검증했습니다. 독립 합성 테스트 96행에서 MLP의 MAE는 1.267년으로 Ridge의 1.090년보다 높았으며, 이 차이와 합성 실험의 한계를 함께 기록했습니다. 분할 누수·아티팩트 로딩·입력 검증·BAG 계산을 포함한 14개 테스트와 실제 로컬 HTTP 응답을 확인했습니다. Brain MRI의 영상·마스크·voxel 부피와 MedWatch PMS의 규칙 버전·승인 근거를 추적하는 프로젝트에서도 결과를 받은 사람이 처리 과정과 판단 자료를 검토할 수 있도록 구성했습니다. Docker 실행 구성은 제공했지만 현재 환경에서 컨테이너 실행은 확인하지 못했으며, 합성 실험을 실제 임상 성능이나 운영 실적으로 표현하지 않았습니다.

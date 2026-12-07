@@ -1,12 +1,41 @@
-# NeuroAge-MAS: tabular brain-age ML engineering demo
+# 정준하 | 헬스케어 AI/ML Engineer
 
-헬스케어 AI/ML Engineer 포트폴리오용 **합성 데이터 엔지니어링 데모**입니다. 임상 예측 성능을 입증한 제품이 아닙니다.
+입력 데이터의 근거를 검증하고, 모델을 같은 조건에서 비교하며, 추론 결과를 재현할 수 있는 흐름을 만듭니다. 이 저장소에서는 **NeuroAge-MAS 표형 뇌 나이 모델의 학습·아티팩트 저장·FastAPI 추론·테스트**를 확인할 수 있습니다.
 
-## 기존 저장소 확인
+## NeuroAge-MAS에서 맡은 범위
 
-사용자가 지정한 `https://github.com/junhaj27-jpg/Neuroage-Mas.git`의 main, commit `1530c4c`를 기준으로 작업했습니다. 원본에는 제목 한 줄짜리 README만 있었습니다. 저장소 지침(AGENTS.md), 데이터 스키마, 분할·모델 비교·추론·테스트·Docker 및 기존 학습 진입점이 없으므로 재사용/기존 테스트 회귀 평가는 해당 없음입니다. 다른 과거 작업 사본은 혼합하지 않았습니다.
+- 임상 지표 4개와 66 ROI 형식을 모사한 합성 표형 데이터의 입력 계약 및 참가자 ID 단위 train/validation/test 분할.
+- Dummy·Ridge·XGBoost·PyTorch MLP 비교, train에서만 적합한 보완/스케일링, validation MAE 기반 모델·체크포인트 선택.
+- 가중치·특성 순서·전처리·버전 저장, FastAPI 시작 시 1회 로딩, 요청 검증과 BAG 계산.
+- 학습·추론 일치, 데이터 누수, 오류 입력을 확인하는 테스트와 실제 로컬 HTTP 검증. Linux CPU Docker와 GitHub Actions 검증 구성을 제공하며 컨테이너/Actions 실행은 미검증.
 
-## 설치와 재현 (Python 3.12)
+**데이터 범위:** 자체 생성 CC0 합성 예시 240개 인공 ID·480행입니다. 실제 MRI·환자·유전체를 사용한 임상 성능이 아닙니다. API에서 실제 나이는 BAG 계산에만 쓰며 모델 특성에는 넣지 않습니다.
+
+## 채용 담당자와 기술 검토자를 위한 경로
+
+| 확인할 내용 | 바로가기 |
+|---|---|
+| 네 프로젝트의 문제·개인 역할·기술 맥락 | [지원 직무 포트폴리오](docs/ai_ml_portfolio.md) — NeuroAge-MAS → Brain MRI → ALPLED → MedWatch PMS |
+| 실행 명령·데이터 조건·전체 비교표·API·Docker 한계 | [학습·추론 검증 안내](docs/neuroage_validation.md) |
+| 입력과 참가자 분할, 모델 비교 | [데이터 정의](data/README.md), [학습 코드](neuroage/train.py) |
+| 모델과 추론 계약 | [아티팩트/전처리](neuroage/core.py), [FastAPI](neuroage/api.py), [메타데이터](artifacts/demo/mlp/metadata.json) |
+| 테스트·실행 결과 | [테스트 코드](tests/test_pipeline.py), [실측 지표](artifacts/demo/metrics.json), [HTTP 응답](docs/http_verification.json), [재검증 기록](docs/revalidation.json) |
+| 자동화 구성 | [GitHub Actions](.github/workflows/verify.yml), [Dockerfile](Dockerfile) — 실행 성공 이력과 구분 |
+
+## 확인된 결과
+
+2026-12-07 Windows CPU / seed 42, **합성 독립 테스트 48 ID·96행**. 재검증에서 테스트 14개 통과, 실제 HTTP health/predict 200 및 ROI 누락 422를 확인했습니다.
+
+| 모델 | 테스트 MAE (년) | 테스트 RMSE (년) |
+|---|---:|---:|
+| Dummy | 11.1429 | 13.2477 |
+| Ridge | 1.0904 | 1.3592 |
+| XGBoost | 2.1542 | 2.6378 |
+| PyTorch MLP | 1.2674 | 1.5753 |
+
+이 데이터에서는 Ridge가 MLP보다 우수했습니다. MLP 우수성이나 임상 유효성을 주장하지 않습니다. 별도 연구 플랫폼의 종단·유전체·선택 실험은 [구현/실행 범위](docs/projects/neuroage_research.md)에서 구분합니다.
+
+## 빠른 재현 (Python 3.12)
 
 ```bash
 python -m venv .venv
@@ -16,75 +45,10 @@ pip install -r requirements-lock.txt
 python -m neuroage.sample
 python -m neuroage.train --data data/synthetic.csv --out artifacts/demo --seed 42 --epochs 250 --source "Repository CC0 synthetic fixture; generated seed 42; no human participants"
 python -m pytest -q
-python -m uvicorn neuroage.api:app --host 127.0.0.1 --port 8000
+python scripts/check_http.py
+python scripts/check_markdown_links.py
 ```
 
-Windows 활성화는 `.venv\Scripts\Activate.ps1`입니다. 의존성 설치 환경에 맞게 CPU PyTorch wheel을 사용하세요.
+Windows 활성화: `.venv\Scripts\Activate.ps1`. Docker 실행 명령과 전체 API 요청은 [검증 안내](docs/neuroage_validation.md), [요청 JSON](data/request.json)에 있습니다. 현재 환경에서는 `docker` 명령이 없어 빌드·컨테이너 실행을 검증하지 못했습니다.
 
-## 데이터·평가 범위
-
-`data/synthetic.csv`는 저장소의 `neuroage/sample.py`에서 seed 42로 생성한 CC0 예시입니다. 인공 ID 240개, 각 2회 방문, 총 480행이며 사람이 참여한 데이터가 아닙니다. 출처와 열 정의는 `data/README.md`에 있습니다. 임상 지표 4개와 MRI에서 추출된 ROI 형식을 모사한 66개 열을 사용합니다. **실제 MRI에서 ROI를 추출한 데이터는 아닙니다.** 원본 MRI 볼륨, 영상 전처리, CNN 구현 또는 해부학적 atlas 매핑은 없습니다.
-
-`participant_id`로 60/20/20% train/validation/test를 나눕니다. 동일 ID의 두 방문은 항상 같은 세트에 속합니다. 나이(age)는 목표값이고, ID·방문 번호와 함께 입력에서 제외됩니다. 모든 모델은 같은 70열, 같은 분할, 학습 세트에만 적합한 median imputer/StandardScaler를 사용합니다. 명시적 null은 보관된 중앙값으로 처리하며, 누락된 열과 무한대는 거절합니다.
-
-Dummy(mean), Ridge(alpha 1/10/100), XGBoost(80/160 trees), PyTorch MLP(width 32/64)를 비교합니다. 검증 MAE로 파라미터와 MLP epoch를 선택합니다. MLP는 Adam, lr .003, weight decay .001, 최대 250 epoch, 개선 없는 35 epoch 후 종료를 사용합니다. 목표값 표준화 역시 train에만 적합합니다. 테스트는 모든 선택이 끝난 후 최종 비교에만 사용하며, 테스트 결과로 배포 모델을 자동 선택하지 않습니다. API는 학습된 MLP를 제공합니다.
-
-실행 결과는 `artifacts/demo/metrics.json`(환경·시드·출처·모델 파라미터·시간·MAE/RMSE), `split.json`(세트별 ID/행 수), `mlp/metadata.json`(열 순서·전처리·버전·데이터/가중치 해시), `weights.pt`에 저장합니다. 학습 시간은 각 모델의 후보 탐색 및 검증을 포함한 wall time이며 공통 전처리 시간은 별도입니다. sklearn/XGBoost는 비교 실험용이며 해당 모델의 서비스 아티팩트는 저장하지 않습니다.
-
-### 실제 실행: CC0 합성 예시, seed 42
-
-Train 144 ID / 288행, validation 48 ID / 96행, test 48 ID / 96행입니다. ID는 모두 인공 참가자 식별자입니다. Windows 11, Intel64 Family 6 Model 140, Python 3.12.14, PyTorch 2.10.0+cpu, NumPy 2.4.2, sklearn 1.8.0, XGBoost 3.2.0에서 측정했습니다. Torch/XGBoost는 각각 1 thread, BLAS는 라이브러리 기본 설정입니다. 전체 환경은 metrics.json에 기록했습니다.
-
-| 모델 | 검증 MAE (년) | 테스트 MAE (년) | 테스트 RMSE (년) | 테스트 ID / 행 | 후보 탐색+검증 시간 (초) |
-|---|---:|---:|---:|---:|---:|
-| Dummy | 13.6955 | 11.1429 | 13.2477 | 48 / 96 | 0.0026 |
-| Ridge | 1.2853 | 1.0904 | 1.3592 | 48 / 96 | 0.0320 |
-| XGBoost | 2.6012 | 2.1542 | 2.6378 | 48 / 96 | 4.3982 |
-| PyTorch MLP | 1.3537 | 1.2674 | 1.5753 | 48 / 96 | 2.2625 |
-
-MLP(width 32, epoch 99)는 Ridge(alpha 100)보다 테스트 MAE가 약 0.177년 높았습니다. 합성 생성식이 선형적인 나이–ROI 관계를 부여하므로 선형 Ridge가 잘 맞는 결과와 부합합니다. 검증 MAE도 Ridge 1.2853 대 MLP 1.3537로 Ridge가 낮았습니다. MLP 우수성을 주장하지 않습니다. 개선 실험은 검증 세트 안에서 더 작은 네트워크/정규화 강도 탐색과 여러 참가자 분할 seed의 안정성 평가부터 수행할 수 있습니다. 이는 제안이며 실행한 개선 결과가 아닙니다. 테스트를 반복 튜닝에 사용하지 않고, 최종 주장은 새로운 외부 평가 자료로 확인해야 합니다.
-
-
-## API
-
-앱 시작 시 한 번 아티팩트를 읽고 CPU에서 추론합니다. 누락/손상 파일은 startup을 실패시킵니다. `MODEL_DIR`로 경로를 변경할 수 있습니다. 신뢰하는 자체 생성 아티팩트만 사용하세요. `GET /health`는 상태와 버전을 반환합니다. `POST /predict`는 필수 70개 특성 키를 가진 `features`와 선택적 `actual_age`를 받습니다. 문자열·bool·비유한 수·알 수 없는 필드·누락 ROI는 422입니다. 수치는 JSON number 또는 명시적 null입니다. 실제 나이는 0~130 범위이며 BAG 계산에만 쓰입니다.
-
-완전한 66 ROI 요청은 `data/request.json`에 있습니다(축약 요청은 유효하지 않습니다).
-
-```bash
-curl http://127.0.0.1:8000/health
-curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' --data-binary @data/request.json
-```
-
-응답 필드: `predicted_brain_age`, `model_version`, 실제 나이가 있을 때 `bag = predicted_brain_age - actual_age`. 실제 나이를 생략하면 bag도 생략합니다. 입력 열의 JSON 순서는 무관합니다.
-
-로컬 실제 HTTP 응답 (`scripts/check_http.py`):
-
-```json
-{
-  "predicted_brain_age": 74.25466918945312,
-  "model_version": "tabular-mlp-1.0.0",
-  "bag": 0.556866761654959
-}
-```
-
-검증: `/health` 200, `/predict` 200, `roi_66` 누락 422. 자세한 응답은 `docs/http_verification.json`에 있습니다.
-
-## Linux CPU Docker
-
-먼저 위 명령으로 `artifacts/demo/mlp`를 학습한 후 빌드합니다. 데이터 전체를 이미지에 넣지 않고 추론 코드와 MLP 아티팩트만 복사합니다. Python 3.12 slim, CPU PyTorch wheel, libgomp1, 비root 사용자로 실행하도록 구성했습니다.
-
-```bash
-docker build -t neuroage-mas:demo .
-docker run --rm -p 8000:8000 --name neuroage-mas neuroage-mas:demo
-curl http://127.0.0.1:8000/health
-curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' --data-binary @data/request.json
-```
-
-현재 Windows 실행 환경에서 `docker build -t neuroage-mas:demo .`를 시도했으나 `docker` 명령을 찾을 수 없다는 CommandNotFoundException이 발생했습니다. 이미지 빌드, Linux 컨테이너 기동 및 컨테이너 내 HTTP는 **미검증**입니다. Dockerfile을 제공한 사실과 Docker 실행 성공은 구분합니다. 로컬 Python API 검증 결과는 아래 문서에 별도로 기록합니다.
-
-## 검증·한계
-
-`tests/test_pipeline.py`는 참가자 분할 중복, 학습 전용 보완값/스케일, 저장 전후 전처리 및 예측 일치, 아티팩트 로딩/손상/열 순서, 정상·오류 API 요청, 비유한 수, null, 요청 순서, BAG 및 실제 나이 변경 시 예측 불변, 요청별 재로딩 방지를 검증합니다. 결과와 실제 실행 명령은 `docs/ai_ml_portfolio.md`, `docs/verification.json`에 있습니다.
-
-합성 생성식이 나이와 ROI에 직접 연관성을 부여하므로 낮은 오차를 임상 일반화 근거로 사용할 수 없습니다. 외부 코호트 검증, 병원/스캐너 편향, 성별 등 하위집단 평가, 불확실성·보정·임상 유용성 검증은 수행하지 않았습니다. 단일 seed, 소규모 고정 분할의 예시 실험입니다. AWS 운영, STT/TTS 학습, OCR, LLM 미세조정 이력은 이 저장소/실행으로 확인되지 않았으므로 주장하지 않습니다. 실제 의료적 판단에 사용하지 마세요.
+원 저장소의 초기 `1530c4c`에는 README 제목만 있었고 현재 파이프라인은 이후 추가했습니다. 이번 문서·재검증 작업은 `170053d`에서 시작했습니다. [제공된 프로필 원문](https://github.com/junhaj27-jpg/junhaj27-jpg/blob/main/README.md)의 다른 프로젝트 설명은 별도 포트폴리오 문서에서 확인된 저장소로 연결합니다.

@@ -1,5 +1,6 @@
 {
-  "transport": "real loopback HTTP to uvicorn; Windows CPU; not Docker",
+  "transport": "real loopback HTTP to spawned uvicorn",
+  "client_platform": "Windows-11-10.0.22621-SP0",
   "health": {
     "status": 200,
     "body": {

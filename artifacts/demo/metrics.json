@@ -269,13 +269,13 @@
       "records": 96
     }
   },
-  "preprocessing_seconds": 0.06238749995827675,
+  "preprocessing_seconds": 0.04514600010588765,
   "selection": "Validation MAE; independent test used once for final comparison; no test-based deployment selection",
   "results": [
     {
       "model": "Dummy",
       "validation_mae": 13.69549275297794,
-      "training_seconds": 0.002574700163677335,
+      "training_seconds": 0.001303300028666854,
       "selected_parameters": {
         "constant": null,
         "quantile": null,
@@ -291,7 +291,7 @@
     {
       "model": "Ridge",
       "validation_mae": 1.2853265034370709,
-      "training_seconds": 0.03199209994636476,
+      "training_seconds": 0.023814500076696277,
       "selected_parameters": {
         "alpha": 100.0,
         "copy_X": true,
@@ -312,7 +312,7 @@
     {
       "model": "XGBoost",
       "validation_mae": 2.6011644008809216,
-      "training_seconds": 4.398200900061056,
+      "training_seconds": 1.5812091000843793,
       "selected_parameters": {
         "objective": "reg:squarederror",
         "base_score": null,
@@ -365,7 +365,7 @@
     {
       "model": "PyTorch MLP",
       "validation_mae": 1.3537366597133742,
-      "training_seconds": 2.2625349001027644,
+      "training_seconds": 1.321092899888754,
       "selected_parameters": {
         "width": 32,
         "checkpoint_epoch": 99,

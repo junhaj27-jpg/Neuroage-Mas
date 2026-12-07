@@ -1,0 +1,35 @@
+{
+  "transport": "HTTP to explicitly supplied server; deployment type not inferred",
+  "client_platform": "Windows-11-10.0.22621-SP0",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "model_version": "tabular-mlp-1.0.0"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "predicted_brain_age": 74.25466918945312,
+      "model_version": "tabular-mlp-1.0.0",
+      "bag": 0.556866761654959
+    }
+  },
+  "missing_roi": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "features",
+            "roi_66"
+          ],
+          "type": "missing",
+          "msg": "Field required"
+        }
+      ]
+    }
+  }
+}

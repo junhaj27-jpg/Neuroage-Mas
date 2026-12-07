@@ -1,0 +1,329 @@
+{
+  "checked_kst": "2026-12-07",
+  "source": "User-provided GitHub profile README; role claims are self-reported; code existence does not prove sole authorship",
+  "public_access": [
+    {
+      "repo": "junhaj27-jpg/junhaj27-jpg",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/junhaj27-jpg",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/junhaj27-jpg/blob/main/README.md"
+    },
+    {
+      "repo": "junhaj27-jpg/jun",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/jun",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/jun/blob/main/README.md"
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/mri",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/mri/blob/main/README.md"
+    },
+    {
+      "repo": "junhaj27-jpg/mri-project",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/mri-project",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/mri-project/blob/main/README.md"
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/README.md"
+    },
+    {
+      "repo": "junhaj27-jpg/medical_device",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/medical_device",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/medical_device/blob/main/README.md"
+    },
+    {
+      "repo": "junhaj27-jpg/medical",
+      "metadata_status": 200,
+      "url": "https://github.com/junhaj27-jpg/medical",
+      "branch": "main",
+      "readme_status": 200,
+      "readme_url": "https://github.com/junhaj27-jpg/medical/blob/main/README.md"
+    },
+    {
+      "repo": "PostMarketSurveillance/NeuroAge-MAS",
+      "metadata_status": 404,
+      "readme_status": 404
+    }
+  ],
+  "public_code": [
+    {
+      "repo": "junhaj27-jpg/jun",
+      "path": "ALPLED-CORE/agents/test_scenario/agent.py",
+      "url": "https://github.com/junhaj27-jpg/jun/blob/main/ALPLED-CORE/agents/test_scenario/agent.py",
+      "status": 200,
+      "sha256": "d6e14777694e6a796774cf1844114f9108e15db72d3e1f1157f12d6743347666",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/jun",
+      "path": "ALPLED-CORE/agents/test_scenario/schemas.py",
+      "url": "https://github.com/junhaj27-jpg/jun/blob/main/ALPLED-CORE/agents/test_scenario/schemas.py",
+      "status": 200,
+      "sha256": "d37dd03ada162f729bdea31983a6b9c50f2feb29ce9576cbb41022bbc3796f0d",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/jun",
+      "path": "ALPLED-CORE/agents/test_scenario/processors/scenario_generator.py",
+      "url": "https://github.com/junhaj27-jpg/jun/blob/main/ALPLED-CORE/agents/test_scenario/processors/scenario_generator.py",
+      "status": 200,
+      "sha256": "a9b380bce89c7363da04a4d135c211a066a1b7cc22a32a0e0fffb10d6a52aae1",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/jun",
+      "path": "ALPLED-CORE/agents/test_scenario/processors/testcase_generator.py",
+      "url": "https://github.com/junhaj27-jpg/jun/blob/main/ALPLED-CORE/agents/test_scenario/processors/testcase_generator.py",
+      "status": 200,
+      "sha256": "9f44397b6998edd4aba0e84ef880762a23ae3892c168b8937ad921f5362d1d0e",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/jun",
+      "path": "ALPLED-CORE/agents/test_scenario/processors/step_generator.py",
+      "url": "https://github.com/junhaj27-jpg/jun/blob/main/ALPLED-CORE/agents/test_scenario/processors/step_generator.py",
+      "status": 200,
+      "sha256": "57a7b2cfa059577bf5ad72a54f9ecb6e328280dd2fa74dfc30a935afd3396afb",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "mri_loader.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/mri_loader.py",
+      "status": 200,
+      "sha256": "7d56778119aa079b8ab37c782c7a2ef6b4a38f08a00b50a3714fb12ab0e7f5b3",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "preprocessing.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/preprocessing.py",
+      "status": 200,
+      "sha256": "9833709ac4c09b15b87fa0a2f8df79975e3e3fe4d1bd749b62bfaee7bb745ddd",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "brain_mask.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/brain_mask.py",
+      "status": 200,
+      "sha256": "0b152234cd5a198d6e0e5a050f6e12a909c2f71f0415dc19200fbe2414428df6",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "region_segmentation.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/region_segmentation.py",
+      "status": 200,
+      "sha256": "446decaaeca90ec1b761862f14d8c593425cae8a9341cbe999bcc4876f3a6758",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "mesh_builder.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/mesh_builder.py",
+      "status": 200,
+      "sha256": "544c02d29d134491165b4291f998b5b7316467e375800626c4872ef2eebbcee4",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "skull_stripping.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/skull_stripping.py",
+      "status": 200,
+      "sha256": "e2eaa5098dc697c1e4a95911c04017d3ceee4cc82947ae807ba019ddd43aff74",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "report.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/report.py",
+      "status": 200,
+      "sha256": "beadebfed5deceab4eb44f02b8dd016eead6a3112264b8634491cfc0931cb16c",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "backend/server.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/backend/server.py",
+      "status": 200,
+      "sha256": "568dc155b5b12bfd94338a2657836ed3c7057a1daf836b86209eb620ddf98673",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/mri",
+      "path": "tools/check_mri_slice_api.py",
+      "url": "https://github.com/junhaj27-jpg/mri/blob/main/tools/check_mri_slice_api.py",
+      "status": 200,
+      "sha256": "4920fa93e0858b6d06172d3f924492389a0b3fb806e7ce88a833785090128eb4",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/models.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/models.py",
+      "status": 200,
+      "sha256": "0a6956540818dbedcb9c4484ba333a4220947fcd4859c72aa37630b0ffd05c24",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/services.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/services.py",
+      "status": 200,
+      "sha256": "3d471a3c7364ff9739315861a6559078036cc2f0ef6cfedd999148d49165b3e4",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/approval_integrity.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/approval_integrity.py",
+      "status": 200,
+      "sha256": "abd6566211efe139e926ac50af3adefb058ebcef7a380fc94dbc15f8d7056b4c",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/rule_impact.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/rule_impact.py",
+      "status": 200,
+      "sha256": "0258129f420e39a1ab5a78ab9d08ccafa23c53cd5c29ee8625ff09f099219f6a",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/test_workflow.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/test_workflow.py",
+      "status": 200,
+      "sha256": "f37823ff7f3e01b4ca71f174bc04ac63b96afa1c8cab042dc3d25ecd8ead6028",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/test_impact.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/test_impact.py",
+      "status": 200,
+      "sha256": "62987941faf46a5d01c4d3e578fe95e93fc5d99ea3b7949d22fd37aa1154dcbb",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "pms/test_integrity.py",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/pms/test_integrity.py",
+      "status": 200,
+      "sha256": "b17cf55495981deb1766421b0eecc3684ab67bb5508a4f40ab0b8f23c17a63b6",
+      "executed": false
+    },
+    {
+      "repo": "junhaj27-jpg/medical-divice-pms",
+      "path": "IMPACT_APPROVAL_GUIDE.md",
+      "url": "https://github.com/junhaj27-jpg/medical-divice-pms/blob/main/IMPACT_APPROVAL_GUIDE.md",
+      "status": 200,
+      "sha256": "ec02c60edea29daa1465764bb14adb091de3d34fd12458c26c2c35820cf61fe3",
+      "executed": false
+    }
+  ],
+  "restricted_research": {
+    "remote": "https://github.com/PostMarketSurveillance/NeuroAge-MAS.git",
+    "http_status": 404,
+    "interpretation": "Unauthenticated access unavailable; private/deleted/moved cannot be distinguished",
+    "local_head": "120d0fcd3196da81ee47458cac662dd74c949e02",
+    "scope": "read-only code existence/hash review; no patient or provider inputs copied or executed",
+    "files": [
+      {
+        "path": "src/neuroage_mas/data_contracts.py",
+        "sha256": "3f06802fb3696fd097b3ac27b4c44908273d148e288675c714ced447f7fbe940",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/linkage.py",
+        "sha256": "083bb54db40d1a6aa17655a16bb4d1910767415f89824786c7c3b3eb3130b0dd",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/data_confirmation.py",
+        "sha256": "54379a6d1f5a8429b227589736760a6c6537036b1480cc2fc2fc6cd68c46aff1",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage/build_longitudinal.py",
+        "sha256": "753f7479669a52811f7d166272cd235c094998539be8d55a614e461fcd813d6c",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/volume_workflow.py",
+        "sha256": "15c72cde8c3d3d50544a4951965005d484cbc211a836a63613865e953f09118c",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage/train.py",
+        "sha256": "205e2b1c2db7cd7e7138bc702beb223f5c8f873ec54a646a8e9801d9f4351db8",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/pipelines/supervised_multimodal.py",
+        "sha256": "bd31575965022797c2fd35c58012b73b2fafb2d98da38aea8d6500962121306a",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/pipelines/advanced_learning.py",
+        "sha256": "db8418c227cccb3ac6629a39070e1abbb22e011181395ee9746fbfdb1fec2837",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage/reporting.py",
+        "sha256": "3ff2b14b2098def719054071bbcf8cc87e0eaf32e755ec5968b24ba2267b4503",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/platform/report_exports.py",
+        "sha256": "d4bb34d5442956e02b2c069ae9fa2e4ace2ed2b456881a364122f86e16fdaf87",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/pipelines/federated.py",
+        "sha256": "072b5929d0b94ef74f38f6edbccbfa91e91a928fb4097a16265182a00e4bb360",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage/explainability.py",
+        "sha256": "341bf47926e888e6a089032f0ccfdd29f24436867053ceff64126ca326ebce62",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage/harmonization.py",
+        "sha256": "3b66169750a55bde484955c5233d73c54aed18e7af497109346f4ae46092b9bc",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/pipelines/genomic_interface.py",
+        "sha256": "f55027fc991b7e4192d21e95a673f47f99587ac7e3057c1cc9d2181fa088217e",
+        "executed_this_review": false
+      },
+      {
+        "path": "src/neuroage_mas/platform/genomic_jobs.py",
+        "sha256": "e861880e2d214c1f797f2b06bdf49c09d681bb7e6d34e0aaeb25d49ad8447f81",
+        "executed_this_review": false
+      }
+    ]
+  }
+}
