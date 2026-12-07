@@ -1,0 +1,74 @@
+{
+  "date_kst": "2026-12-07",
+  "baseline_commit": "1530c4c",
+  "existing_regression_tests": "not applicable: original repo only contained README heading",
+  "commands": [
+    "git clone https://github.com/junhaj27-jpg/Neuroage-Mas.git outputs/Neuroage-Mas",
+    "git log -3 --oneline",
+    "git branch -a",
+    "rg --files",
+    "python -m neuroage.sample",
+    "python -m neuroage.train --data data/synthetic.csv --out artifacts/demo --seed 42 --epochs 250 --source \"Repository CC0 synthetic fixture; generated seed 42; no human participants\"",
+    "python -m pytest -q -p no:cacheprovider --tb=short",
+    "python scripts/check_http.py",
+    "docker build -t neuroage-mas:demo ."
+  ],
+  "execution_setup": {
+    "python": "C:/Users/정준하/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+    "PYTHONPATH": "<chat workspace>/work/deps",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "dependency_install": "pip/venv failed with PermissionError on sandbox temporary/cache paths. Used workspace-only wheel extraction with PyPI SHA256 verification; versions in requirements-lock.txt."
+  },
+  "initial_test_attempt": "Started before training completed: 1 failed, 3 passed, 10 errors; missing artifacts and sandbox tmp_path permissions. Reran after training; explicit test temporary directory uses inherited workspace permissions.",
+  "final_tests": {
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 1,
+    "seconds": 29.19,
+    "warning": "StarletteDeprecationWarning: httpx TestClient transport deprecated; tests still pass."
+  },
+  "http": {
+    "transport": "real loopback HTTP to uvicorn; Windows CPU; not Docker",
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "model_version": "tabular-mlp-1.0.0"
+      }
+    },
+    "predict": {
+      "status": 200,
+      "body": {
+        "predicted_brain_age": 74.25466918945312,
+        "model_version": "tabular-mlp-1.0.0",
+        "bag": 0.556866761654959
+      }
+    },
+    "missing_roi": {
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "features",
+              "roi_66"
+            ],
+            "type": "missing",
+            "msg": "Field required"
+          }
+        ]
+      }
+    }
+  },
+  "docker": {
+    "attempt": "docker build -t neuroage-mas:demo .",
+    "exit_code": 1,
+    "error": "The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.",
+    "image_built": false,
+    "container_started": false,
+    "container_http_verified": false
+  },
+  "git_actions": "No commit, push, or external deployment performed."
+}
